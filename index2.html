@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Brand — Links</title>
+  <meta name="description" content="All our official links in one place." />
+  <meta property="og:title" content="Your Brand — Links" />
+  <meta property="og:description" content="All our official links in one place." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://dummyimage.com/1200x630/111/fff&text=Your+Brand" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <style>
+    /* ========== QUICK SETTINGS ========== */
+    :root {
+      /* Background: choose ONE option below */
+      /* Option A: Gradient */
+      --bg: radial-gradient(1200px 800px at 80% -10%, rgba(14,165,233,0.35), transparent 40%),
+            radial-gradient(1000px 700px at -10% 20%, rgba(236,72,153,0.35), transparent 45%),
+            linear-gradient(160deg, #0f172a, #020617 70%);
+      
+      /* Option B: Solid color (override) */
+      /* --bg: #0b1220; */
+
+      /* Option C: Background image (uncomment & set URL) */
+      /* --bg: url('YOUR_IMAGE_URL.jpg') center/cover no-repeat fixed; */
+
+      --overlay: rgba(2, 6, 23, 0.55); /* dark overlay tint for readability */
+      --brand: #0ea5e9;   /* accent color for rings/buttons */
+      --brand-2: #60a5fa; /* hover accent */
+      --text: #e5e7eb;    /* primary text */
+      --muted: #94a3b8;   /* secondary text */
+      --card: rgba(15, 23, 42, 0.6);
+      --card-border: rgba(148, 163, 184, 0.18);
+      --button-bg: rgba(2,6,23, 0.65);
+      --button-hover: rgba(2,6,23, 0.85);
+      --shadow: 0 20px 40px rgba(0,0,0,0.35);
+      --radius: 20px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    /* ========== BASE STYLES ========== */
+    * { box-sizing: border-box }
+    html, body { height: 100% }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+
+    .overlay { /* improves contrast over busy backgrounds */
+      position: fixed; inset: 0; background: var(--overlay); z-index: 0;
+    }
+
+    .wrap {
+      position: relative; z-index: 1;
+      min-height: 100dvh; display: grid; place-items: center;
+      padding: 28px 18px 48px;
+    }
+
+    .card {
+      width: 100%; max-width: 640px;
+      background: var(--card); backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: calc(var(--radius) + 4px);
+      box-shadow: var(--shadow);
+      padding: 28px; 
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 16px; margin-bottom: 18px;
+    }
+    .avatar {
+      width: 84px; height: 84px; border-radius: 24px; flex: 0 0 auto;
+      background: #0b1220; border: 1px solid var(--card-border); overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35), 0 0 0 6px rgba(14,165,233,0.15);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover }
+
+    .title { font-size: clamp(22px, 3.2vw, 30px); font-weight: 750; letter-spacing: 0.2px; }
+    .subtitle { color: var(--muted); margin-top: 4px; font-size: 15px }
+
+    .links { display: grid; gap: 12px; margin: 22px 0 14px }
+
+    .btn {
+      display: grid; grid-template-columns: 28px 1fr 20px; align-items: center; gap: 14px;
+      padding: 14px 16px; border-radius: var(--radius);
+      background: var(--button-bg);
+      border: 1px solid var(--card-border);
+      text-decoration: none; color: var(--text); font-weight: 600; font-size: 15px;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); background: var(--button-hover); border-color: rgba(148,163,184,0.32) }
+    .btn:active { transform: translateY(0) scale(.99) }
+    .btn .right { justify-self: end; opacity: .8 }
+
+    .footer {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-top: 18px; color: var(--muted); font-size: 12.5px;
+    }
+    .badges { display: flex; gap: 10px; flex-wrap: wrap }
+    .badge { padding: 6px 10px; border-radius: 999px; border: 1px solid var(--card-border); background: rgba(2,6,23,.5) }
+
+    /* Responsive tweaks */
+    @media (max-width: 420px) {
+      .card { padding: 20px }
+      .avatar { width: 72px; height: 72px; border-radius: 18px }
+      .btn { grid-template-columns: 24px 1fr 18px; font-size: 14px }
+    }
+
+    /* ========== SMALL ANIMATIONS ========== */
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 0 6px rgba(14,165,233,0.12) }
+      50% { box-shadow: 0 0 0 10px rgba(14,165,233,0.22) }
+    }
+    .avatar { animation: glow 4s ease-in-out infinite }
+  </style>
+</head>
+<body>
+  <!-- Overlay for contrast (toggle off by removing the div below) -->
+  <div class="overlay"></div>
+
+  <main class="wrap">
+    <section class="card" aria-label="Link in bio">
+      <!-- Header / Brand block -->
+      <header class="brand">
+        <div class="avatar">
+          <!-- Replace with your logo or profile photo -->
+          <img src="https://dummyimage.com/200x200/0b1220/e5e7eb&text=Logo" alt="Your Brand Logo" />
+        </div>
+        <div>
+          <div class="title">Your Brand</div>
+          <div class="subtitle">Official links · Trusted sources only</div>
+        </div>
+      </header>
+
+      <!-- Buttons list -->
+      <div class="links">
+        <!-- Instagram -->
+        <a class="btn" href="https://instagram.com/yourhandle" target="_blank" rel="noopener">
+          <span aria-hidden="true">📸</span>
+          <span>Instagram</span>
+          <span class="right">@yourhandle</span>
+        </a>
+        <!-- LinkedIn -->
+        <a class="btn" href="https://www.linkedin.com/company/yourcompany" target="_blank" rel="noopener">
+          <span aria-hidden="true">💼</span>
+          <span>LinkedIn</span>
+          <span class="right">Company Page</span>
+        </a>
+        <!-- WhatsApp: replace with your phone in international format (no +, no spaces) -->
+        <a class="btn" href="https://wa.me/21612345678" target="_blank" rel="noopener">
+          <span aria-hidden="true">💬</span>
+          <span>WhatsApp</span>
+          <span class="right">Chat with us</span>
+        </a>
+        <!-- Facebook -->
+        <a class="btn" href="https://facebook.com/yourpage" target="_blank" rel="noopener">
+          <span aria-hidden="true">📘</span>
+          <span>Facebook</span>
+          <span class="right">/yourpage</span>
+        </a>
+        <!-- X (Twitter) -->
+        <a class="btn" href="https://x.com/yourhandle" target="_blank" rel="noopener">
+          <span aria-hidden="true">🐦</span>
+          <span>X (Twitter)</span>
+          <span class="right">@yourhandle</span>
+        </a>
+        <!-- TikTok -->
+        <a class="btn" href="https://tiktok.com/@yourhandle" target="_blank" rel="noopener">
+          <span aria-hidden="true">🎵</span>
+          <span>TikTok</span>
+          <span class="right">@yourhandle</span>
+        </a>
+        <!-- YouTube -->
+        <a class="btn" href="https://youtube.com/@yourchannel" target="_blank" rel="noopener">
+          <span aria-hidden="true">▶️</span>
+          <span>YouTube</span>
+          <span class="right">@yourchannel</span>
+        </a>
+        <!-- Website -->
+        <a class="btn" href="https://yourdomain.com" target="_blank" rel="noopener">
+          <span aria-hidden="true">🌐</span>
+          <span>Website</span>
+          <span class="right">yourdomain.com</span>
+        </a>
+        <!-- Email -->
+        <a class="btn" href="mailto:hello@yourdomain.com" target="_blank" rel="noopener">
+          <span aria-hidden="true">✉️</span>
+          <span>Email</span>
+          <span class="right">hello@yourdomain.com</span>
+        </a>
+        <!-- Phone (tel:) -->
+        <a class="btn" href="tel:+21612345678">
+          <span aria-hidden="true">📞</span>
+          <span>Call us</span>
+          <span class="right">+216 12 345 678</span>
+        </a>
+      </div>
+
+      <!-- Footer badges / disclaimers -->
+      <footer class="footer">
+        <div class="badges">
+          <span class="badge">Verified</span>
+          <span class="badge">Official</span>
+        </div>
+        <div>© <span id="year"></span> Your Brand</div>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    // Auto‑update year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
